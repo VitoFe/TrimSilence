@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trimsilence"
+version = "2.0.0"
+description = "Remove silences and filler words from video and audio with neural voice activity detection and Whisper."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Vito Ferri" }]
+keywords = ["silence", "video-editing", "jump-cut", "vad", "voice-activity-detection", "whisper", "ffmpeg", "podcast"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Topic :: Multimedia :: Video :: Non-Linear Editor",
+  "Intended Audience :: End Users/Desktop",
+  "Environment :: Console",
+]
+dependencies = ["numpy>=1.22"]
+
+[project.optional-dependencies]
+silero = ["silero-vad>=5.1", "onnxruntime>=1.16.1"]
+ten = ["ten-vad>=1.0.6"]
+whisper = ["faster-whisper>=1.1"]
+plot = ["matplotlib>=3.5"]
+all = ["trimsilence[silero,ten,whisper,plot]"]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+trimsilence = "trimsilence.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/VitoFe/TrimSilence"
+Issues = "https://github.com/VitoFe/TrimSilence/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trimsilence"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "ffmpeg: needs ffmpeg/ffprobe on PATH",
+  "ml: needs an optional neural model package",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]
